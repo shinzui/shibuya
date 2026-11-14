@@ -61,6 +61,11 @@ provenance:
       at: 2026-11-13T15:12:56Z
       mode: "implement"
       note: "Coordinate adapter plans after release; EP-5 first"
+    - model: "claude-opus-5-5"
+      harness: "claude-code"
+      at: 2026-11-14T19:30:00Z
+      mode: "update"
+      note: "Record the three adapter releases and close initiative acceptance"
   reviews:
     - model: "gpt-6-astra"
       harness: "codex-cli"
@@ -412,8 +417,8 @@ Accepted. The release gate is complete: `shibuya-core` and `shibuya-metrics` 0.1
 Hackage. All seven child plans are Complete (2026-11-13): EP-5 (PGMQ) passed the
 representative link-only dead-letter check, EP-4 (Kafka) and EP-6 (Kiroku, default `LinkOnly`)
 followed, and every adapter's span shape under both policies was checked in the trace backend.
-Adapter publication (PGMQ 0.19.0.0, Kafka 0.13.0.0,
-Kiroku 0.8.0.0) needs the user's approval under each repository's release skill. The
+All three adapters were published on 2026-11-14 under their repositories' release skills:
+PGMQ 0.19.0.0, Kafka 0.13.0.0 and Kiroku 0.8.0.0. The initiative is complete. The
 post-release `Async` allocation follow-up (plan 61) shipped in `shibuya-core` 0.13.0.1. On
 2026-11-12 the user authorized the benchmark scope exactly as the child plans specify it
 (EP-1's group and baseline; EP-2, EP-3 and EP-7's added cells and worktree comparisons), and
@@ -433,8 +438,14 @@ Cross-plan gates not owned by a child plan:
     (https://hackage.haskell.org/package/shibuya-core-0.13.0.0,
     https://hackage.haskell.org/package/shibuya-metrics-0.13.0.0); GitHub release
     https://github.com/shinzui/shibuya/releases/tag/v0.13.0.0.
-- [ ] Initiative acceptance: trace-backend checks done for all three adapters (2026-11-13, see
-  the child plans); the gate closes when the three adapter releases are published.
+- [x] Initiative acceptance (2026-11-14): trace-backend checks done for all three adapters
+  (2026-11-13, see the child plans), and all three adapter releases are published:
+  https://hackage.haskell.org/package/shibuya-pgmq-adapter-0.19.0.0 (GitHub release
+  https://github.com/shinzui/shibuya-pgmq-adapter/releases/tag/v0.19.0.0),
+  https://hackage.haskell.org/package/shibuya-kafka-adapter-0.13.0.0 (GitHub release
+  https://github.com/shinzui/shibuya-kafka-adapter/releases/tag/v0.13.0.0) and
+  https://hackage.haskell.org/package/shibuya-kiroku-adapter-0.8.0.0 (GitHub release
+  https://github.com/shinzui/kiroku/releases/tag/shibuya-kiroku-adapter-v0.8.0.0).
   Original wording: with all three adapters released, one end-to-end trace per adapter
   viewed in a trace backend (the local Jaeger setup in `docs/JAEGER_LOCAL_TESTING.md`) shows
   spans named `process <destination>` and the documented default shape: Kafka and PGMQ processing spans as children of the producer with a
@@ -648,8 +659,8 @@ versions/tags remain unverified. No builds, benchmarks or services were run for 
 
 ## Outcomes & Retrospective
 
-Interim (2026-11-13), all seven child plans Complete; the initiative acceptance gate waits only
-on publishing the three adapter releases. Consumer spans now link every usable creation
+Final (2026-11-14): all seven child plans Complete and all three adapters published
+(PGMQ 0.19.0.0, Kafka 0.13.0.0, Kiroku 0.8.0.0), closing the initiative acceptance gate. Consumer spans now link every usable creation
 context, batch spans link bounded member contexts as roots, processing spans are named
 `process <destination>` with `messaging.operation.name`, and each adapter exposes the policy
 through its own `telemetry` field with the planned defaults. Every adapter's span shape was

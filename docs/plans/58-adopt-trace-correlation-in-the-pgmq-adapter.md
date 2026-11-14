@@ -37,6 +37,11 @@ provenance:
       at: 2026-11-13T15:12:56Z
       mode: "implement"
       note: "Implement PGMQ adoption: 0.13 bound, telemetry field, correlation tests"
+    - model: "claude-opus-5-5"
+      harness: "claude-code"
+      at: 2026-11-14T19:30:00Z
+      mode: "update"
+      note: "Record the 0.19.0.0 release"
   reviews:
     - model: "gpt-6-astra"
       harness: "codex-cli"
@@ -95,6 +100,13 @@ on trace headers.
   both changelogs, example (`OTEL_TRACE_LINK_ONLY`) and version 0.19.0.0 updated; adapter
   commit `2526689`. Publication (tag, Hackage, GitHub release) is left to the user through the
   repository's release skill, which requires their approval.
+- [x] Release (2026-11-14): with the user's approval under the release skill, adapter commit
+  `f366cd7 chore(release): 0.19.0.0` and tag `v0.19.0.0` pushed; package and documentation
+  published to Hackage (https://hackage.haskell.org/package/shibuya-pgmq-adapter-0.19.0.0);
+  GitHub release https://github.com/shinzui/shibuya-pgmq-adapter/releases/tag/v0.19.0.0.
+  Release gates ran in a clean worktree: `nix fmt` (no changes), `cabal build all`, 210
+  examples with 0 failures, `cabal check` and `nix flake check` all passed. The 13 older bench
+  edits remain uncommitted in the adapter checkout.
 
 
 ## Surprises & Discoveries
@@ -176,8 +188,8 @@ stays logged for the repository owner to decide whether to recreate `db/db`; FRI
 time gate under concurrent load) accepted, the fourth child plan to meet it, handled by the
 interleaved-pairs method.
 
-Remaining outside this plan: publishing 0.19.0.0, which needs the user's approval under the
-adapter's release skill.
+Released 2026-11-14: `shibuya-pgmq-adapter` 0.19.0.0 is on Hackage, paired with
+`shibuya-core` 0.13.0.1. Nothing remains in this plan.
 
 
 ## Context and Orientation
