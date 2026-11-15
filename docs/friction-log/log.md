@@ -1,5 +1,8 @@
 # Bundle Update Log
 
+## 2026-11-15
+* **Update**: FRIC-5 resolved: Resolved: recreated the adapter dev cluster under the devShell's PostgreSQL 18.6
+
 ## 2026-11-13
 
 * **Update**: FRIC-6 resolved: Resolved: broker starts, Kafka integration tests and trace check passed

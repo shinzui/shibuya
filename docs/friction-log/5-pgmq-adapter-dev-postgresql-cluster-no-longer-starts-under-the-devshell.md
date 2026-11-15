@@ -6,13 +6,18 @@ generated:
   by: "claude-code/claude-opus-5-5"
   at: "2026-11-13T16:26:30Z"
 frictionId: FRIC-5
-status: logged
+status: "resolved"
 impact: detour
 kind: environment
 origin: "mori://shinzui/shibuya"
 affects: "mori://shinzui/shibuya-pgmq-adapter"
 plan: "docs/plans/58-adopt-trace-correlation-in-the-pgmq-adapter.md"
 workaround: "initdb a throwaway cluster in the session scratchpad on 127.0.0.1:55432 (unix sockets disabled because the scratchpad path exceeds the socket path limit) and point DATABASE_URL / PG_CONNECTION_STRING at it; the existing db/db cluster was left untouched"
+resolution: "The db/db cluster was initialized by PostgreSQL 17, not corrupt; it was removed and the devShell hook re-initialized it under PostgreSQL 18.6, which starts and serves the shibuya_pgmq_adapter database"
+amended:
+  - by: "claude-code/claude-opus-5-5"
+    at: "2026-11-15T04:20:32Z"
+    change: "Resolved: recreated the adapter dev cluster under the devShell's PostgreSQL 18.6"
 ---
 # PGMQ adapter dev PostgreSQL cluster no longer starts under the devShell
 
